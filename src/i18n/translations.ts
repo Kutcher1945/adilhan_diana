@@ -1,0 +1,160 @@
+export const LANGUAGES = [
+  { code: "kz", htmlLang: "kk", label: "ҚАЗ", name: "Қазақша" },
+  { code: "ru", htmlLang: "ru", label: "РУС", name: "Русский" },
+  { code: "en", htmlLang: "en", label: "ENG", name: "English" },
+] as const;
+
+export type Lang = (typeof LANGUAGES)[number]["code"];
+
+export const DEFAULT_LANG: Lang = "kz";
+
+export function isLang(value: unknown): value is Lang {
+  return LANGUAGES.some(({ code }) => code === value);
+}
+
+/** "\n" inside a string is rendered as a line break. */
+const kz = {
+  groom: "Адильхан",
+  bride: "Диана",
+  heroPre: "Құрметті қонақтар!\nСІЗ(ДЕР)ДІ БАЛАЛАРЫМЫЗ",
+  heroPost:
+    "ҮЙЛЕНУ ТОЙЫНА АРНАЛҒАН САЛТАНАТТЫ АҚ ДАСТАРХАНЫМЫЗДЫҢ\nҚАДІРЛІ ҚОНАҒЫ БОЛУҒА ШАҚЫРАМЫЗ!",
+  heroDate: "21 наурыз 2027",
+  heroTime: "18:00-де",
+  scrollHint: "төмен",
+  countdownLabel: "Тойға дейін қалды",
+  days: "күн",
+  hours: "сағат",
+  minutes: "минут",
+  seconds: "секунд",
+  countdownDone: "Бүгін біздің күніміз! 🤍",
+  detailsTitle: "Той мәліметтері",
+  timeTitle: "Уақыт",
+  timeValue: "21 наурыз 2027\nБасталуы 18:00-де",
+  venueTitle: "Орын",
+  venueName: "Алматы",
+  venueAddress: "Достық ықшам ауданы, Манат көшесі, 27",
+  quote: "Екі жүрек, бір тағдыр.\nБір жол, бір махаббат.",
+  hostsTitle: "Той иелері",
+  hostsNames: "Мурат & Асель",
+  rsvpTitle: "Қатысуды растау",
+  rsvpSubtitle: { before: "", deadline: "Алдын ала", after: " хабарлаңыз" },
+  nameLabel: "Сіздің атыңыз",
+  namePlaceholder: "Атыңызды енгізіңіз",
+  attendanceLabel: "Келесіз бе?",
+  attendYes: "Иә, келемін!",
+  attendNo: "Өкінішке орай, келе алмаймын",
+  guestsLabel: "Қонақтар саны (сіз қосылғанда)",
+  guests1: "1 адам",
+  guests2: "2 адам",
+  messageLabel: "Жас жұбайларға тілектер (қалауы бойынша)",
+  messagePlaceholder: "Жылы сөздеріңізді жазыңыз...",
+  submit: "Жіберу",
+  submitError: "Жіберілмеді. Қайталап көріңіз",
+  success: "Рахмет! Жауабыңызды алдық 🤍",
+  successSub: "Мерекемізде сізді асыға күтеміз.",
+  footerNote: "Сізді сүйіспеншілікпен күтеміз ✦",
+  music: "Музыка",
+};
+
+export type Translation = typeof kz;
+
+const ru: Translation = {
+  groom: "Адильхан",
+  bride: "Диана",
+  heroPre:
+    "Уважаемые гости!\nИмеем честь пригласить вас на торжество, посвященное бракосочетанию наших детей —",
+  heroPost:
+    "Разделите с нами этот светлый и праздничный день, став почетными гостями за нашим праздничным дастарханом.",
+  heroDate: "21 марта 2027",
+  heroTime: "в 18:00",
+  scrollHint: "листай",
+  countdownLabel: "До свадьбы осталось",
+  days: "дней",
+  hours: "часов",
+  minutes: "минут",
+  seconds: "секунд",
+  countdownDone: "Сегодня наш день! 🤍",
+  detailsTitle: "Детали торжества",
+  timeTitle: "Время",
+  timeValue: "21 марта 2027\nНачало в 18:00",
+  venueTitle: "Место",
+  venueName: "Алматы",
+  venueAddress: "мкр. Достык, ул. Манат, 27",
+  quote: "Два сердца, одна судьба.\nОдин путь, одна любовь.",
+  hostsTitle: "Той иелері",
+  hostsNames: "Мурат & Асель",
+  rsvpTitle: "Подтверждение участия",
+  rsvpSubtitle: {
+    before: "Пожалуйста, дайте нам знать ",
+    deadline: "заранее",
+    after: "",
+  },
+  nameLabel: "Ваше имя",
+  namePlaceholder: "Введите ваше имя",
+  attendanceLabel: "Вы придёте?",
+  attendYes: "Да!",
+  attendNo: "Не смогу",
+  guestsLabel: "Количество гостей (включая вас)",
+  guests1: "1 человек",
+  guests2: "2 человека",
+  messageLabel: "Пожелания молодожёнам (по желанию)",
+  messagePlaceholder: "Напишите ваши тёплые слова...",
+  submit: "Отправить",
+  submitError: "Не отправлено. Попробуйте ещё раз",
+  success: "Спасибо! Мы получили ваш ответ 🤍",
+  successSub: "С нетерпением ждём вас на нашем празднике.",
+  footerNote: "С любовью ждём вас ✦",
+  music: "Музыка",
+};
+
+const en: Translation = {
+  groom: "Adilkhan",
+  bride: "Diana",
+  heroPre:
+    "Dear guests!\nWe are honored to invite you to the celebration dedicated to the wedding of our children —",
+  heroPost:
+    "Please share this bright and festive day with us as honored guests at our celebration.",
+  heroDate: "March 21, 2027",
+  heroTime: "at 6:00 PM",
+  scrollHint: "scroll",
+  countdownLabel: "Until the wedding",
+  days: "days",
+  hours: "hours",
+  minutes: "minutes",
+  seconds: "seconds",
+  countdownDone: "Today is our day! 🤍",
+  detailsTitle: "Wedding Details",
+  timeTitle: "Time",
+  timeValue: "March 21, 2027\nBeginning at 6:00 PM",
+  venueTitle: "Venue",
+  venueName: "Almaty",
+  venueAddress: "27 Manat St., Dostyk microdistrict",
+  quote: "Two hearts, one destiny.\nOne path, one love.",
+  hostsTitle: "Hosts",
+  hostsNames: "Murat & Asel",
+  rsvpTitle: "RSVP",
+  rsvpSubtitle: {
+    before: "Please let us know ",
+    deadline: "in advance",
+    after: "",
+  },
+  nameLabel: "Your Name",
+  namePlaceholder: "Enter your name",
+  attendanceLabel: "Will you attend?",
+  attendYes: "Yes, I will be there!",
+  attendNo: "Unfortunately, I cannot attend",
+  guestsLabel: "Number of guests (including you)",
+  guests1: "1 person",
+  guests2: "2 people",
+  messageLabel: "Wishes for the newlyweds (optional)",
+  messagePlaceholder: "Write your warm wishes...",
+  submit: "Send",
+  submitError: "Not sent. Please try again",
+  success: "Thank you! We received your response 🤍",
+  successSub: "We cannot wait to celebrate with you.",
+  footerNote: "With love, we await you ✦",
+  music: "Music",
+};
+
+export const translations: Record<Lang, Translation> = { kz, ru, en };
