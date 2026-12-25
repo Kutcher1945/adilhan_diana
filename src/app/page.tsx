@@ -1,5 +1,6 @@
 import { Countdown } from "@/components/Countdown";
 import { Details } from "@/components/Details";
+import { Envelope } from "@/components/Envelope";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Hosts } from "@/components/Hosts";
@@ -14,15 +15,19 @@ export default function Home() {
     <LanguageProvider>
       <LanguageSwitcher />
       <MusicPlayer />
-      <main>
-        <Hero />
-        <Countdown />
-        <Details />
-        <Quote />
-        <Hosts />
-        <RsvpForm />
-      </main>
-      <Footer />
+      <Envelope>
+        <main>
+          <Hero />
+          <div className="frieze" aria-hidden="true" />
+          <Countdown />
+          <Details />
+          <Quote />
+          <Hosts />
+          <RsvpForm />
+        </main>
+        <div className="frieze" aria-hidden="true" />
+        <Footer />
+      </Envelope>
     </LanguageProvider>
   );
 }

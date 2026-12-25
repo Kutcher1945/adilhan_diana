@@ -7,6 +7,8 @@ export interface RsvpAnswer {
   attendance: Attendance;
   /** 0 when the guest declines. */
   guests: number;
+  /** Second guest's full name. Empty unless two people are coming. */
+  companion: string;
   message: string;
   lang: Lang;
 }
@@ -15,24 +17,32 @@ export const MAX_NAME_LENGTH = 100;
 export const MAX_MESSAGE_LENGTH = 2000;
 export const MAX_GUESTS = 2;
 
+/** Single line, so a name can't imitate the other lines of the notification. */
+function cleanName(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const name = value.replace(/\s+/g, " ").trim();
+  return name && name.length <= MAX_NAME_LENGTH ? name : null;
+}
+
 /** Validates untrusted input. Returns null if anything is wrong. */
 export function parseRsvp(input: unknown): RsvpAnswer | null {
   if (typeof input !== "object" || input === null) return null;
-  const { name, attendance, guests, message, lang } = input as Record<string, unknown>;
+  const { attendance, guests, message, lang, ...names } = input as Record<string, unknown>;
 
-  if (typeof name !== "string" || typeof message !== "string" || !isLang(lang)) return null;
-  // Single line, so a name can't imitate the other lines of the notification.
-  const cleanName = name.replace(/\s+/g, " ").trim();
+  const name = cleanName(names.name);
+  if (!name || typeof message !== "string" || !isLang(lang)) return null;
   const cleanMessage = message.trim();
-  if (!cleanName || cleanName.length > MAX_NAME_LENGTH) return null;
   if (cleanMessage.length > MAX_MESSAGE_LENGTH) return null;
 
-  const base = { name: cleanName, message: cleanMessage, lang };
+  const base = { name, companion: "", message: cleanMessage, lang };
   if (attendance === "no") return { ...base, attendance, guests: 0 };
   if (attendance !== "yes") return null;
   if (typeof guests !== "number" || !Number.isInteger(guests)) return null;
   if (guests < 1 || guests > MAX_GUESTS) return null;
-  return { ...base, attendance, guests };
+  if (guests === 1) return { ...base, attendance, guests };
+
+  const companion = cleanName(names.companion);
+  return companion ? { ...base, attendance, guests, companion } : null;
 }
 
 /** Called in the browser. Rejects unless the answer was really delivered. */

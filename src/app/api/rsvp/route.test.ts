@@ -3,7 +3,7 @@ import { createRateLimiter } from "@/lib/rateLimit";
 import { parseRsvp } from "@/lib/rsvp";
 import { POST } from "./route";
 
-const answer = { name: "Айгүл", attendance: "yes", guests: 2, message: "Бақытты болыңыздар!", lang: "kz" };
+const answer = { name: "Айгүл", attendance: "yes", guests: 2, companion: "Нұрлан Серіков", message: "Бақытты болыңыздар!", lang: "kz" };
 const fetchMock = vi.fn();
 
 function post(body: unknown, headers: Record<string, string> = {}) {
@@ -39,7 +39,7 @@ describe("POST /api/rsvp", () => {
     const sent = JSON.parse(init.body);
     expect(sent.chat_id).toBe("42");
     expect(sent.text).toBe(
-      "✅ Придёт\n👤 Имя: Айгүл\n👥 Гостей: 2\n🌐 Язык: қазақша\n\n💌 Пожелание:\nБақытты болыңыздар!",
+      "✅ Придёт\n👤 Имя: Айгүл\n👤 Второй гость: Нұрлан Серіков\n👥 Гостей: 2\n🌐 Язык: қазақша\n\n💌 Пожелание:\nБақытты болыңыздар!",
     );
   });
 
@@ -93,6 +93,9 @@ test("parseRsvp validates every field", () => {
   expect(parseRsvp({ ...answer, message: "a".repeat(2001) })).toBeNull();
   expect(parseRsvp({ ...answer, attendance: "maybe" })).toBeNull();
   expect(parseRsvp({ ...answer, guests: "2" })).toBeNull();
+  expect(parseRsvp({ ...answer, companion: " " })).toBeNull();
+  expect(parseRsvp({ ...answer, companion: undefined })).toBeNull();
+  expect(parseRsvp({ ...answer, guests: 1 })?.companion).toBe("");
   expect(parseRsvp({ ...answer, lang: "fr" })).toBeNull();
   expect(parseRsvp({ ...answer, name: " A\nB " })?.name).toBe("A B");
 });

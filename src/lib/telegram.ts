@@ -3,10 +3,12 @@ import type { Attendance, RsvpAnswer } from "./rsvp";
 const TIMEOUT_MS = 10_000;
 
 /** The notification the hosts receive. Plain text, so guests can't inject formatting. */
-export function formatRsvpMessage({ name, attendance, guests, message, lang }: RsvpAnswer) {
+export function formatRsvpMessage(answer: RsvpAnswer) {
+  const { name, attendance, guests, companion, message, lang } = answer;
   const lines = [
     attendance === "yes" ? "✅ Придёт" : "❌ Не сможет прийти",
     `👤 Имя: ${name}`,
+    ...(companion ? [`👤 Второй гость: ${companion}`] : []),
     ...(attendance === "yes" ? [`👥 Гостей: ${guests}`] : []),
     `🌐 Язык: ${{ kz: "қазақша", ru: "русский", en: "English" }[lang]}`,
     ...(message ? ["", `💌 Пожелание:\n${message}`] : []),

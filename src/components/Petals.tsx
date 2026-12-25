@@ -9,6 +9,7 @@ const COLORS = [
   "rgba(229,200,188,0.5)",
   "rgba(198,169,109,0.35)",
   "rgba(240,220,210,0.5)",
+  "rgba(226,165,155,0.6)", // tulip pink
 ];
 
 interface Petal {

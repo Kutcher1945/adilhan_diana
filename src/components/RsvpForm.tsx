@@ -10,6 +10,9 @@ import {
 import { useLanguage } from "./LanguageProvider";
 import { Reveal } from "./Reveal";
 
+/** At least two words: first and last name. */
+const FULL_NAME_PATTERN = "\\s*\\S+\\s+\\S.*";
+
 type Status = "idle" | "sending" | "error";
 
 export function RsvpForm() {
@@ -47,6 +50,8 @@ function RsvpFields({ onSent }: { onSent: () => void }) {
   const { lang, t } = useLanguage();
   const [attendance, setAttendance] = useState<Attendance | null>(null);
   const [guests, setGuests] = useState("1");
+  const [companion, setCompanion] = useState("");
+  const hasCompanion = attendance === "yes" && guests === "2";
   const [status, setStatus] = useState<Status>("idle");
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -60,6 +65,7 @@ function RsvpFields({ onSent }: { onSent: () => void }) {
         name: String(data.get("name") ?? ""),
         attendance,
         guests: attendance === "yes" ? Number(guests) : 0,
+        companion: hasCompanion ? companion : "",
         message: String(data.get("message") ?? ""),
         lang,
       });
@@ -85,9 +91,10 @@ function RsvpFields({ onSent }: { onSent: () => void }) {
           name="name"
           placeholder={t.namePlaceholder}
           maxLength={MAX_NAME_LENGTH}
-          pattern=".*\S.*"
+          pattern={FULL_NAME_PATTERN}
+          title={t.namePlaceholder}
           required
-          autoComplete="off"
+          autoComplete="name"
         />
       </div>
 
@@ -126,6 +133,25 @@ function RsvpFields({ onSent }: { onSent: () => void }) {
             <option value="1">{t.guests1}</option>
             <option value="2">{t.guests2}</option>
           </select>
+        </div>
+      )}
+
+      {hasCompanion && (
+        <div className="form-group guests-field">
+          <label htmlFor="companion-name">{t.companionLabel}</label>
+          <input
+            id="companion-name"
+            type="text"
+            name="companion"
+            value={companion}
+            onChange={(event) => setCompanion(event.target.value)}
+            placeholder={t.namePlaceholder}
+            maxLength={MAX_NAME_LENGTH}
+            pattern={FULL_NAME_PATTERN}
+            title={t.namePlaceholder}
+            required
+            autoComplete="off"
+          />
         </div>
       )}
 

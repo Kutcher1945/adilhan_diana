@@ -17,17 +17,19 @@ export function Hero() {
           <span key={index} className="bokeh" />
         ))}
       </div>
+      <div className="hero-rosettes" aria-hidden="true" />
       <Petals />
 
       <div className="hero-content">
         <Reveal as="p" className="hero-pre">{t.heroPre}</Reveal>
         <Reveal as="h1" className="hero-names delay-1">
-          {t.groom} <span className="ampersand">&amp;</span> {t.bride}
+          <span className="shimmer">{t.groom}</span> <span className="ampersand">&amp;</span>{" "}
+          <span className="shimmer">{t.bride}</span>
         </Reveal>
         <Reveal as="p" className="hero-post delay-2">{t.heroPost}</Reveal>
         <Reveal className="hero-divider delay-3">
           <span className="line" />
-          <span className="diamond">◇</span>
+          <span className="horn" />
           <span className="line" />
         </Reveal>
         <Reveal as="p" className="hero-date delay-4">{t.heroDate}</Reveal>
@@ -35,6 +37,10 @@ export function Hero() {
       </div>
 
       <HeroPhoto />
+      <div className="hero-flowers" aria-hidden="true">
+        <span />
+        <span />
+      </div>
 
       <div className="scroll-hint">
         <span>{t.scrollHint}</span>

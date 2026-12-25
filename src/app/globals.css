@@ -909,11 +909,300 @@ body {
   color: #c0392b;
 }
 
+/* =============================================
+   KAZAKH ORNAMENTS (qoshqar muiz, "ram's horn")
+   ============================================= */
+.frieze {
+  height: clamp(30px, 5vw, 42px);
+  background: #FDFAF6 url("/ornaments/frieze.svg") center / auto 100% repeat-x;
+}
+
+.hero-divider .horn {
+  width: 44px;
+  height: 31px;
+  background: url("/ornaments/horn.svg") center / contain no-repeat;
+}
+
+.section-title::before {
+  content: "";
+  display: block;
+  height: 38px;
+  margin-bottom: 14px;
+  background: url("/ornaments/horn.svg") center / contain no-repeat;
+}
+
+/* Keeps long lines clear of the rosettes */
+.hero-post {
+  max-width: 640px;
+}
+
+/* Half-hidden rosettes on both sides of the couple's names */
+.hero-rosettes {
+  --size: clamp(130px, 32vw, 440px);
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  pointer-events: none;
+  background:
+    url("/ornaments/rosette.svg") calc(var(--size) / -2) 50% / var(--size) no-repeat,
+    url("/ornaments/rosette.svg") calc(100% + var(--size) / 2) 50% / var(--size) no-repeat;
+}
+
+.quote-block {
+  position: relative;
+}
+.quote-block::before {
+  content: "";
+  position: absolute;
+  inset: 34px 0; /* stays between the quotation marks */
+  opacity: 0.13;
+  background: url("/ornaments/rosette.svg") center / contain no-repeat;
+}
+
+/* =============================================
+   SPRING FLOWERS (Nauryz)
+   ============================================= */
+.hero-flowers span {
+  --size: clamp(120px, 26vw, 330px);
+  position: absolute;
+  bottom: 0;
+  left: 2vw;
+  z-index: 2;
+  width: var(--size);
+  height: var(--size);
+  background: url("/ornaments/tulips.svg") bottom center / contain no-repeat;
+  transform-origin: bottom center;
+  animation: flower-sway 7s ease-in-out infinite;
+}
+.hero-flowers span:last-child {
+  left: auto;
+  right: 2vw;
+  scale: -1 1;
+  animation-delay: -3.5s;
+}
+@keyframes flower-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+/* Narrow screens: the photo fills the bottom, so the flowers grow from the sides */
+@media (max-width: 1023px) {
+  .hero-flowers span {
+    bottom: 21svh;
+    left: calc(var(--size) / -2 - 6px);
+    rotate: 38deg;
+  }
+  .hero-flowers span:last-child {
+    right: calc(var(--size) / -2 - 6px);
+    rotate: -38deg;
+  }
+}
+
+/* =============================================
+   GOLD SHIMMER ON THE NAMES
+   ============================================= */
+.shimmer {
+  display: inline-block;
+  /* Room for the italic tails, which would otherwise be clipped */
+  padding: 0.15em 0.12em;
+  margin: -0.15em -0.12em;
+  color: transparent;
+  background: linear-gradient(
+    105deg,
+    var(--text) 42%,
+    var(--gold-dark) 46%,
+    #F0DBA4 50%,
+    var(--gold-dark) 54%,
+    var(--text) 58%
+  ) 100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: name-shimmer 7s ease-in-out 2s infinite;
+}
+@keyframes name-shimmer {
+  0% { background-position: 100% 0; }
+  40%, 100% { background-position: 0 0; }
+}
+
+/* =============================================
+   ENVELOPE COVER
+   ============================================= */
+html:has(.sealed) {
+  overflow: hidden;
+}
+/* Holds back the entrance animations until the envelope is gone */
+.sealed .reveal-up.visible {
+  opacity: 0;
+  transform: translateY(40px);
+}
+.sealed .reveal-photo.visible {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 900; /* below the language and music buttons */
+  background:
+    url("/ornaments/tulips.svg") -20px 100% / clamp(130px, 24vw, 300px) no-repeat,
+    url("/ornaments/tulips.svg") calc(100% + 20px) 100% / clamp(130px, 24vw, 300px) no-repeat,
+    radial-gradient(circle at 50% 40%, #FFFFFF, #F5EFE4);
+}
+.cover.open {
+  animation: envelope-leave 0.8s ease 1.9s both;
+}
+@keyframes envelope-leave {
+  to { opacity: 0; transform: scale(1.06); }
+}
+.cover-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+.cover-button:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: -8px;
+}
+.cover-title {
+  font-family: var(--font-serif);
+  font-size: clamp(30px, 7vw, 46px);
+  font-style: italic;
+  font-weight: 300;
+}
+.cover-hint {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  animation: fade-pulse 2.5s ease-in-out infinite;
+}
+.cover-title,
+.cover-hint {
+  transition: opacity 0.4s ease;
+}
+.cover.open .cover-title,
+.cover.open .cover-hint {
+  opacity: 0;
+  animation: none;
+}
+
+.envelope {
+  --w: min(78vw, 400px);
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: calc(var(--w) * 0.64);
+  border-radius: 6px;
+  background: #E4D6BA;
+  box-shadow: 0 18px 50px rgba(120, 95, 45, 0.25);
+  perspective: 1200px;
+  transition: transform 0.4s var(--ease-gentle);
+}
+.cover-button:hover .envelope {
+  transform: translateY(-4px);
+}
+.envelope-card,
+.envelope-pocket,
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+}
+.envelope-card {
+  inset: 5% 5% 6%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 7%;
+  border: 1px solid rgba(198, 169, 109, 0.5);
+  background: #FFFDF9;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 6vw, 32px);
+  font-style: italic;
+  transition: transform 0.9s var(--ease-gentle) 0.9s;
+}
+.envelope-card .horn {
+  width: 44px;
+  height: 31px;
+  background: url("/ornaments/horn.svg") center / contain no-repeat;
+}
+/* The V-shaped opening is drawn with gradients: Chrome can lose a clip-path
+   here while the card is moving underneath. */
+.envelope-pocket {
+  --paper: #EFE3CB;
+  z-index: 2;
+  border-radius: 6px;
+  background:
+    url("/ornaments/frieze.svg") center bottom 8px / auto 26px repeat-x,
+    linear-gradient(to top right, var(--paper) 50%, transparent calc(50% + 1px)) 0 0 / 50.2% 56% no-repeat,
+    linear-gradient(to top left, var(--paper) 50%, transparent calc(50% + 1px)) 100% 0 / 50.2% 56% no-repeat,
+    linear-gradient(var(--paper), #EADCC1) 0 100% / 100% 44.5% no-repeat;
+}
+.envelope-flap {
+  z-index: 3;
+  bottom: 38%;
+  background: linear-gradient(180deg, #F8F0E0, #E6D5B3);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform 0.7s ease-in-out 0.3s, z-index 0s 0.65s;
+}
+.envelope-seal {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: clamp(62px, 18vw, 84px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #E9D3A0, var(--gold) 45%, var(--gold-dark));
+  box-shadow:
+    0 4px 12px rgba(90, 70, 25, 0.4),
+    inset 0 0 0 5px rgba(255, 255, 255, 0.16),
+    inset 0 0 0 6px rgba(120, 92, 35, 0.35);
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 6vw, 29px);
+  font-weight: 600;
+  color: #FFF9EA;
+  text-shadow: 0 1px 1px rgba(90, 70, 25, 0.6);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.envelope-seal small {
+  font-size: 0.6em;
+}
+.cover.open .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.3);
+}
+.cover.open .envelope-flap {
+  z-index: 0;
+  transform: rotateX(180deg);
+}
+.cover.open .envelope-card {
+  transform: translateY(-58%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .petals-container { display: none; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
