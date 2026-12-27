@@ -41,14 +41,6 @@ export function Hero() {
         <span />
         <span />
       </div>
-
-      <div className="scroll-hint">
-        <span>{t.scrollHint}</span>
-        <div className="scroll-arrow">
-          <span />
-          <span />
-        </div>
-      </div>
     </section>
   );
 }

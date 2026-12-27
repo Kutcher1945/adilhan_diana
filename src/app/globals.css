@@ -15,9 +15,12 @@
   --warm-gray:  #F2EFE9;
   --gold:       #C6A96D;
   --gold-dark:  #A88A4A;
-  --text:       #2A2622;
-  --text-soft:  #7A7068;
-  --text-light: #B0A89E;
+  /* Dark enough for older eyes: small text keeps a contrast of 4.5:1 or more.
+     --gold and --gold-dark are for decoration only, gold words use --gold-text. */
+  --gold-text:  #75561A;
+  --text:       #1F1A16;
+  --text-soft:  #453C34;
+  --text-light: #685E54;
 
   --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans:  var(--font-montserrat), sans-serif;
@@ -35,7 +38,8 @@ body {
   background: var(--cream);
   color: var(--text);
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 500;
+  font-variant-numeric: lining-nums; /* the serif's default "1" looks like "I" */
   overflow-x: hidden;
 }
 
@@ -87,22 +91,22 @@ body {
   background: none;
   border: none;
   font-family: var(--font-sans);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   color: var(--text-light);
   cursor: pointer;
-  padding: 2px 4px;
+  padding: 4px 5px;
   border-radius: 4px;
   transition: all 0.25s ease;
   line-height: 1;
 }
 .lang-btn:hover {
-  color: var(--gold);
+  color: var(--gold-text);
 }
 .lang-btn.active {
-  color: var(--gold-dark);
-  font-weight: 600;
+  color: var(--gold-text);
+  font-weight: 700;
 }
 .lang-sep {
   font-size: 10px;
@@ -240,7 +244,7 @@ body {
   justify-content: flex-start;
   background: linear-gradient(180deg, #FFFFFF 0%, #F8F5F0 60%, #F0EBE3 100%);
   overflow: hidden;
-  padding: 12vh 24px 80px;
+  padding: 12vh 24px 0;
 }
 
 .hero-content {
@@ -255,17 +259,16 @@ body {
 
 .hero-pre {
   font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: clamp(10px, 2.2vw, 12px);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-  line-height: 1.6;
+  font-weight: 500;
+  font-size: clamp(17px, 4.4vw, 20px);
+  letter-spacing: 0.01em;
+  color: var(--text);
+  line-height: 1.5;
 }
 
 .hero-names {
   font-family: var(--font-serif);
-  font-weight: 300;
+  font-weight: 500;
   font-size: clamp(52px, 12vw, 82px);
   line-height: 1;
   color: var(--text);
@@ -281,12 +284,11 @@ body {
 
 .hero-post {
   font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: clamp(10px, 2.2vw, 12px);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-soft);
-  line-height: 1.6;
+  font-weight: 500;
+  font-size: clamp(17px, 4.4vw, 20px);
+  letter-spacing: 0.01em;
+  color: var(--text);
+  line-height: 1.5;
 }
 
 .hero-divider {
@@ -307,85 +309,43 @@ body {
 
 .hero-date {
   font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(18px, 4.5vw, 26px);
+  font-weight: 600;
+  font-size: clamp(23px, 5.5vw, 30px);
   color: var(--text);
   letter-spacing: 0.08em;
 }
 .hero-time {
   font-family: var(--font-sans);
-  font-weight: 300;
-  font-size: clamp(12px, 3vw, 15px);
-  letter-spacing: 0.3em;
+  font-weight: 600;
+  font-size: clamp(16px, 4vw, 19px);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
 }
 
-/* Hero photo */
+/* Hero photo: sits below the text, so words never cover the faces.
+   Only its empty faded top slides under the date. */
 .hero-photo {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  width: 100%;
-  max-width: 540px; /* Don't stretch too much on PC */
-  height: 55svh;
-  z-index: 1; /* Put behind scroll hint and text if it overlaps */
-  /* Smoothly fade ONLY the top edge so it blends into the background */
-  mask-image: linear-gradient(180deg, transparent 0%, black 25%, black 100%);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, black 25%, black 100%);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: min(100vw, 900px);
+  aspect-ratio: 16 / 9;
+  margin: auto -24px 0;
+  mask-image:
+    linear-gradient(180deg, transparent, black 25%),
+    linear-gradient(90deg, transparent, black 12%, black 88%, transparent);
+  mask-composite: intersect;
 }
 .hero-photo img {
   width: 100%;
   height: 100%;
   display: block;
   object-fit: cover;
-  object-position: bottom; /* Ensure the hands at the bottom are visible */
-  filter: sepia(0.2) contrast(1.05) saturate(0.9) brightness(0.98);
 }
 
-/* Scroll hint */
-.scroll-hint {
-  position: absolute;
-  bottom: 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  z-index: 3;
-  animation: fade-pulse 2.5s ease-in-out infinite;
-}
-.scroll-hint span {
-  font-family: var(--font-sans);
-  font-size: 10px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--text-light);
-}
-.scroll-arrow {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.scroll-arrow span {
-  display: block;
-  width: 10px;
-  height: 10px;
-  border-right: 1px solid var(--gold);
-  border-bottom: 1px solid var(--gold);
-  transform: rotate(45deg);
-  animation: scroll-bounce 1.4s ease-in-out infinite;
-}
-.scroll-arrow span:nth-child(2) { animation-delay: 0.2s; }
-@keyframes scroll-bounce {
-  0%, 100% { opacity: 0.2; }
-  50% { opacity: 1; }
-}
 @keyframes fade-pulse {
-  0%, 100% { opacity: 0.5; }
+  0%, 100% { opacity: 0.8; }
   50% { opacity: 1; }
 }
 
@@ -403,29 +363,29 @@ body {
 }
 .section-label {
   font-family: var(--font-sans);
-  font-size: 11px;
-  letter-spacing: 0.4em;
+  font-size: 14px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
   margin-bottom: 20px;
 }
 .section-title {
   font-family: var(--font-serif);
-  font-weight: 300;
-  font-size: clamp(32px, 6vw, 46px);
+  font-weight: 500;
+  font-size: clamp(36px, 7vw, 50px);
   color: var(--text);
   font-style: italic;
   margin-bottom: 12px;
 }
 .section-subtitle {
-  font-size: 14px;
+  font-size: 17px;
   color: var(--text-soft);
   line-height: 1.7;
   margin-bottom: 32px;
 }
 .section-subtitle strong {
-  color: var(--gold-dark);
-  font-weight: 400;
+  color: var(--gold-text);
+  font-weight: 700;
 }
 
 /* =============================================
@@ -452,17 +412,17 @@ body {
 .count-num {
   font-family: var(--font-serif);
   font-size: clamp(42px, 9vw, 64px);
-  font-weight: 300;
+  font-weight: 500;
   color: var(--text);
   line-height: 1;
   letter-spacing: -0.02em;
 }
 .count-label {
   font-family: var(--font-sans);
-  font-size: 10px;
-  letter-spacing: 0.25em;
+  font-size: 13px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-light);
+  color: var(--text-soft);
   margin-top: 4px;
 }
 .countdown-dot {
@@ -505,23 +465,24 @@ body {
 }
 .detail-card h3 {
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.3em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-text);
   margin-bottom: 10px;
 }
 .detail-card p {
   font-family: var(--font-serif);
-  font-size: 19px;
-  color: var(--text-soft);
-  line-height: 1.6;
+  font-size: 23px;
+  color: var(--text);
+  line-height: 1.45;
+  font-weight: 600;
 }
 .detail-card p a {
-  color: var(--gold-dark);
+  color: var(--gold-text);
   text-decoration: none;
-  border-bottom: 1px solid rgba(198,169,109,0.3);
+  border-bottom: 1px solid var(--gold);
   transition: all 0.25s ease;
 }
 .detail-card p a:hover {
@@ -556,10 +517,10 @@ body {
 .quote-text {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(22px, 4.5vw, 30px);
+  font-size: clamp(26px, 5.5vw, 34px);
   color: var(--text);
-  line-height: 1.6;
-  font-weight: 300;
+  line-height: 1.45;
+  font-weight: 500;
 }
 
 /* =============================================
@@ -571,9 +532,9 @@ body {
 }
 .hosts-names {
   font-family: var(--font-serif);
-  font-size: clamp(28px, 6vw, 40px);
+  font-size: clamp(32px, 7vw, 44px);
   color: var(--text);
-  font-weight: 400;
+  font-weight: 600;
   margin-top: 10px;
   line-height: 1.2;
 }
@@ -600,9 +561,9 @@ body {
 .form-group label,
 .group-label {
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.25em;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-soft);
 }
@@ -611,15 +572,16 @@ body {
 .form-group select {
   width: 100%;
   padding: 14px 18px;
-  border: 1px solid rgba(0,0,0,0.1);
+  border: 1px solid #A89C8C;
   border-radius: 8px;
   background: var(--cream);
   font-family: var(--font-serif);
-  font-size: 18px;
+  font-size: 21px;
   color: var(--text);
   outline: none;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   appearance: none;
+  font-weight: 600;
 }
 .form-group input[type="text"]:focus,
 .form-group textarea:focus,
@@ -647,7 +609,7 @@ body {
   gap: 12px;
   padding: 14px 18px;
   border-radius: 10px;
-  border: 1px solid rgba(0,0,0,0.08);
+  border: 1px solid #C9BEAE;
   cursor: pointer;
   background: var(--cream);
   transition: all 0.25s ease;
@@ -670,8 +632,8 @@ body {
   outline-offset: 2px;
 }
 .radio-custom {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   border: 1.5px solid var(--text-light);
   transition: all 0.25s ease;
@@ -698,9 +660,10 @@ body {
 }
 .radio-label {
   font-family: var(--font-serif);
-  font-size: 18px;
-  color: var(--text-soft);
+  font-size: 21px;
+  color: var(--text);
   transition: color 0.2s;
+  font-weight: 600;
 }
 .radio-option.selected {
   border-color: var(--gold);
@@ -715,14 +678,14 @@ body {
   gap: 10px;
   width: 100%;
   padding: 16px 28px;
-  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  background: linear-gradient(135deg, #8C6A28 0%, #6E5118 100%);
   color: var(--white);
   border: none;
   border-radius: 10px;
   font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.3em;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.3s var(--ease-gentle);
@@ -765,13 +728,14 @@ body {
 }
 .form-success p {
   font-family: var(--font-serif);
-  font-size: 22px;
+  font-size: 26px;
   color: var(--text);
   font-style: italic;
+  font-weight: 500;
 }
 .success-sub {
   font-family: var(--font-sans) !important;
-  font-size: 14px !important;
+  font-size: 17px !important;
   font-style: normal !important;
   color: var(--text-soft) !important;
 }
@@ -801,24 +765,25 @@ body {
 }
 .footer-names {
   font-family: var(--font-serif);
-  font-size: clamp(26px, 5vw, 34px);
-  font-weight: 300;
+  font-size: clamp(30px, 6vw, 38px);
+  font-weight: 500;
   font-style: italic;
   color: var(--text);
   letter-spacing: 0.03em;
 }
 .footer-date {
   font-family: var(--font-sans);
-  font-size: 12px;
-  letter-spacing: 0.4em;
-  color: var(--gold);
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--gold-text);
+  font-weight: 600;
 }
 .footer-note {
   font-family: var(--font-sans);
-  font-size: 12px;
-  color: var(--text-light);
+  font-size: 15px;
+  color: var(--text-soft);
   margin-top: 8px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.03em;
 }
 
 /* =============================================
@@ -843,8 +808,9 @@ body {
     padding-bottom: 18px;
   }
   .hero-photo {
-    max-width: 100%;
-    width: 100%;
+    aspect-ratio: 0.95; /* crops the empty sides */
+    margin-top: -40px;
+    mask-image: linear-gradient(180deg, transparent, black 25%);
   }
 }
 
@@ -892,9 +858,10 @@ body {
 }
 .countdown-done {
   font-family: var(--font-serif);
-  font-size: 28px;
+  font-size: 32px;
   font-style: italic;
-  color: var(--gold);
+  color: var(--gold-text);
+  font-weight: 600;
 }
 
 .guests-field {
@@ -904,9 +871,9 @@ body {
   from { opacity: 0; transform: translateY(-8px); }
 }
 .form-error {
-  font-size: 14px;
+  font-size: 16px;
   text-align: center;
-  color: #c0392b;
+  color: #A32A1C;
 }
 
 /* =============================================
@@ -984,10 +951,10 @@ body {
   0%, 100% { transform: rotate(-1.5deg); }
   50% { transform: rotate(1.5deg); }
 }
-/* Narrow screens: the photo fills the bottom, so the flowers grow from the sides */
-@media (max-width: 1023px) {
+/* Phones: the photo fills the bottom, so the flowers grow from the sides above it */
+@media (max-width: 640px) {
   .hero-flowers span {
-    bottom: 21svh;
+    bottom: 88vw;
     left: calc(var(--size) / -2 - 6px);
     rotate: 38deg;
   }
@@ -1075,16 +1042,17 @@ html:has(.sealed) {
 }
 .cover-title {
   font-family: var(--font-serif);
-  font-size: clamp(30px, 7vw, 46px);
+  font-size: clamp(34px, 8vw, 50px);
   font-style: italic;
-  font-weight: 300;
+  font-weight: 500;
 }
 .cover-hint {
-  font-size: 11px;
-  letter-spacing: 0.25em;
+  font-size: 15px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--gold-dark);
+  color: var(--gold-text);
   animation: fade-pulse 2.5s ease-in-out infinite;
+  font-weight: 600;
 }
 .cover-title,
 .cover-hint {
@@ -1131,6 +1099,7 @@ html:has(.sealed) {
   font-size: clamp(22px, 6vw, 32px);
   font-style: italic;
   transition: transform 0.9s var(--ease-gentle) 0.9s;
+  font-weight: 600;
 }
 .envelope-card .horn {
   width: 44px;

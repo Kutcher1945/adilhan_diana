@@ -29,7 +29,7 @@ export function HeroPhoto() {
         ref={imageRef}
         {...wedding.heroImage}
         alt={`${t.groom} & ${t.bride}`}
-        sizes="(max-width: 640px) 100vw, 540px"
+        sizes="(max-width: 640px) 190vw, 900px"
         loading="eager"
         fetchPriority="high"
       />
